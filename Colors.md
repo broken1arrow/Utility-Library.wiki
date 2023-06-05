@@ -31,7 +31,7 @@ TextTranslator.toSpigotFormat("your message");
 TextTranslator.getInstance().isValidHexCode("your hex you want to check");
 
 ```
-## To get the module
+## To get the module.
 ```xml
 
 	<repositories>
@@ -48,6 +48,9 @@ TextTranslator.getInstance().isValidHexCode("your hex you want to check");
             <scope>provided</scope>
         </dependency> 
     </dependencies>
+```
+You could also use this if you want either several modules or use the Utility Library plugin. 
+```xml
     <dependencies>
       <dependency>
             <groupId>com.github.broken1arrow.Utility-Library</groupId>
@@ -56,4 +59,5 @@ TextTranslator.getInstance().isValidHexCode("your hex you want to check");
             <scope>provided</scope>
         </dependency> 
     </dependencies>
-```
+
+````
