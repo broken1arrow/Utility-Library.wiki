@@ -11,8 +11,8 @@
 	
     <dependencies>
         <dependency>
-            <groupId>com.github.broken1arrow</groupId>
-            <artifactId>MenuLibrary</artifactId>
+             <groupId>com.github.broken1arrow.Utility-Library</groupId>
+	    <artifactId>Commands</artifactId>
             <version>typeRightVersion</version>
             <scope>compile</scope>
         </dependency>
