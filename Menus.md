@@ -18,7 +18,7 @@
        </dependency>
     </dependencies>
 ```
-If you planned to use the plugin api, I recommend you use this and in that case use this classes MenuHolderU, GenericMenuHolderU and HolderUtilityU. 
+If you planned to use the UtilityLibrary plugin, I recommend you use this and in that case use this classes MenuHolderU, GenericMenuHolderU and HolderUtilityU. 
 
 ```xml
     <dependencies>
@@ -36,7 +36,7 @@ If you planned to use the plugin api, I recommend you use this and in that case 
 
 ```java
 	public class MenuMain extends JavaPlugin {
-private RegisterMenuAPI registerMenuAPIInstance;
+                private RegisterMenuAPI registerMenuAPIInstance;
 
 		@Override
 		public void onEnable() {
@@ -45,7 +45,9 @@ private RegisterMenuAPI registerMenuAPIInstance;
 			registerMenuAPIInstance = new RegisterClass(this); 
 			//use this.
 			registerMenuAPIInstance = new RegisterMenuAPI(this);
-			
+                        //If you use the UtilityLibrary plugin you can use this instead.
+		        UtilityLibrary library = UtilityLibrary.getInstance();
+		        registerMenuAPIInstance =  = library.getMenuApi(this);
 			// own code here
 		}
 
