@@ -176,7 +176,7 @@ public class MainMenu extends MenuHolder {
 }
 ```
 ### Make several pages menu
-You can use also `GenericMenuHolder<Class> or HolderUtility<Class>` for paged menu and if you use the UtilityLibrary plugin, you should use those classes MenuHolderU, GenericMenuHolderU and HolderUtilityU. 
+You can also use `GenericMenuHolder<Class> or HolderUtility<Class>` for paged menu and if you use the UtilityLibrary plugin, you should use those classes MenuHolderU, GenericMenuHolderU and HolderUtilityU. 
 
 ```java
 public class PagedMenu extends MenuHolder {
