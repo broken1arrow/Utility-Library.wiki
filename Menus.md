@@ -54,7 +54,7 @@ private RegisterMenuAPI registerMenuAPIInstance;
 			// own code here
 		}
                 public RegisterMenuAPI getRegisterMenuAPIInstance() {
-			return MenuMain.getPlugin(MenuMain.class);
+			return registerMenuAPIInstance;
 		}
 
 		public static MenuMain getInstance() {
