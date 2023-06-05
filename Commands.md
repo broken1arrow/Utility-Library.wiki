@@ -55,7 +55,7 @@ You add this to your pom file and have to shade this library inside your plugin.
        </dependency>
     </dependencies>
 ```
-If you planned to use the UtilityLibrary plugin, I recommend you use this and in that case use this classes MenuHolderU, GenericMenuHolderU and HolderUtilityU. 
+If you planned to use the UtilityLibrary plugin or several modules.
 
 ```xml
     <dependencies>
