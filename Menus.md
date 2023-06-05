@@ -1,4 +1,4 @@
-### You add this to your pom file and have to shade this library inside your plugin. 
+# You add this to your pom file and have to shade this library inside your plugin. 
 
 ```xml
     <repositories>
@@ -26,8 +26,8 @@ If you planned to use the UtilityLibrary plugin, I recommend you use this and in
             <groupId>com.github.broken1arrow.Utility-Library</groupId>
             <artifactId>Utility-Library</artifactId>
             <version>typeRightVersion</version>
-            <scope>compile</scope>
-        </dependency>
+            <scope>provided</scope>
+        </dependency> 
     </dependencies>
 ```
 
