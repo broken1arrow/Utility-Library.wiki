@@ -34,7 +34,7 @@ If you planned to use the plugin api, I recommend you use this and in that case 
 
 ### Add this in your onEnable() method
 
-```
+```java
 	public class MenuMain extends JavaPlugin {
 private RegisterMenuAPI registerMenuAPIInstance;
 
@@ -66,7 +66,7 @@ private RegisterMenuAPI registerMenuAPIInstance;
 ### Access nbt data 
 You can also add getNbtApi() to get the instance of the nbt data you can set on items or entity's (or get the nbt data).
 Inside the new RegisterMenuAPI() class do you have a getter to access to methods to get metadata you has added on you item.
-```
+```java
 //so this code give you access to both get and set metadata. 
 //You need ether make instance if RegisterMenuAPI or of the getNbtApi() in your plugin to access CompMetadata class.
 getInstance().getRegisterMenuAPIInstance().getNbtApi().getCompMetadata();
@@ -76,7 +76,7 @@ getInstance().getRegisterMenuAPIInstance().getNbtApi().getCompMetadata();
 ### If you want to use the check for items.
 From the CheckItemsInsideInventory class. Override the messages with this 
 methods (you can add this where it fits in your code).
-```
+```java
 getInstance().getRegisterMenuAPIInstance().getMessages().setBlacklistMessage("This item is blacklisted");
 getInstance().getRegisterMenuAPIInstance().getMessages().setDublicatedMessage("This item already exist inside the inventory");
 ```
