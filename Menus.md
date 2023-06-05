@@ -1,36 +1,50 @@
 ### You add this to your pom file and have to shade this library inside your plugin. 
 
-```
-	<repositories>
-		<repository>
-		    <id>jitpack.io</id>
-		    <url>https://jitpack.io</url>
-		</repository>
-	</repositories>
+```xml
+    <repositories>
+	<repository>
+	  <id>jitpack.io</id>
+          <url>https://jitpack.io</url>
+	</repository>
+    </repositories>
 	
 	
     <dependencies>
-        <dependency>
-             <groupId>com.github.broken1arrow.Utility-Library</groupId>
-	    <artifactId>Commands</artifactId>
+       <dependency>
+            <groupId>com.github.broken1arrow.Utility-Library</groupId>
+            <artifactId>Menu_Library</artifactId>
+            <version>typeRightVersion</version>
+            <scope>compile</scope>
+       </dependency>
+    </dependencies>
+```
+If you planned to use the plugin api, I recommend you use this and in that case use this classes MenuHolderU, GenericMenuHolderU and HolderUtilityU. 
+
+```xml
+    <dependencies>
+      <dependency>
+            <groupId>com.github.broken1arrow.Utility-Library</groupId>
+            <artifactId>Utility-Library</artifactId>
             <version>typeRightVersion</version>
             <scope>compile</scope>
         </dependency>
     </dependencies>
 ```
+
+
 ### Add this in your onEnable() method
 
 ```
 	public class MenuMain extends JavaPlugin {
-
+private RegisterMenuAPI registerMenuAPIInstance;
 
 		@Override
 		public void onEnable() {
 			// this = your main class.
 			//this will not work any more in 0.28
-			RegisterClass(this); 
+			registerMenuAPIInstance = new RegisterClass(this); 
 			//use this.
-			new RegisterMenuAPI(this);
+			registerMenuAPIInstance = new RegisterMenuAPI(this);
 			
 			// own code here
 		}
@@ -39,6 +53,10 @@
 		public void onDisable() {
 			// own code here
 		}
+                public RegisterMenuAPI getRegisterMenuAPIInstance() {
+			return MenuMain.getPlugin(MenuMain.class);
+		}
+
 		public static MenuMain getInstance() {
 			return MenuMain.getPlugin(MenuMain.class);
 		}
@@ -51,7 +69,7 @@ Inside the new RegisterMenuAPI() class do you have a getter to access to methods
 ```
 //so this code give you access to both get and set metadata. 
 //You need ether make instance if RegisterMenuAPI or of the getNbtApi() in your plugin to access CompMetadata class.
-registerMenuAPIInstance.getNbtApi().getCompMetadata();
+getInstance().getRegisterMenuAPIInstance().getNbtApi().getCompMetadata();
 ```
    
 
@@ -59,15 +77,15 @@ registerMenuAPIInstance.getNbtApi().getCompMetadata();
 From the CheckItemsInsideInventory class. Override the messages with this 
 methods (you can add this where it fits in your code).
 ```
-SendMsgDuplicatedItems.setBlacklistMessage("This item is blacklisted");
-SendMsgDuplicatedItems.setDublicatedMessage("This item already exist inside the inventory");
+getInstance().getRegisterMenuAPIInstance().getMessages().setBlacklistMessage("This item is blacklisted");
+getInstance().getRegisterMenuAPIInstance().getMessages().setDublicatedMessage("This item already exist inside the inventory");
 ```
 
 ### Check items added inventory
 This api also contains class were you can check items player add inside the inventory.
 You can also specify slots to check or all slots.
 ```java
-final CheckItemsInsideInventory checkItemsInsideInventory = new CheckItemsInsideInventory();
+final CheckItemsInsideInventory checkItemsInsideInventory = getInstance().getRegisterMenuAPIInstance().getCheckItemsInsideInventory());
 // if you has blacklisted items players can't add to inventory
 checkItemsInsideInventory.setBlacklistedItems(List)
 // for set own slots to check
