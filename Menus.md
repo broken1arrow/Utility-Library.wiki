@@ -1,5 +1,5 @@
-# You add this to your pom file and have to shade this library inside your plugin. 
-
+# How to add this library.
+You add this to your pom file and have to shade this library inside your plugin. 
 ```xml
     <repositories>
 	<repository>
