@@ -1,4 +1,4 @@
-## supported color format.
+## Supported color format.
 
 * &5/§5 (normal color codes)
 * <#55F758> (hex)
