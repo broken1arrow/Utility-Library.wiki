@@ -1,4 +1,4 @@
-## main class.
+## Set up Commands.
 Example setup for the main class.
 
 ```java
