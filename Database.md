@@ -96,7 +96,7 @@ These methods allow you to set the database type and cache the tables you create
 				.add("Something2", "VARCHAR(120)");
 	}
 ```
-### Example class
+## Example class
 
 Here's an example implementation of a class that handles the save and load logic for your data.
 ```java
@@ -196,7 +196,8 @@ public class DatabaseManger {
 	}
 }
 ```
-Example cache
+The CachedExampleData class is a basic cache implementation used in the above example. It stores example data and can be expanded for specific needs. This is a simplified illustration, and you can enhance it with additional fields and methods to meet your requirements. The class implements ConfigurationSerializable for serialization and deserialization. Feel free to customize and explore more of the options you can utilize from database class and from the serialize module.
+
 ```java
 public class CachedExempleData implements ConfigurationSerializable {
 
@@ -204,6 +205,9 @@ public class CachedExempleData implements ConfigurationSerializable {
 	private String something1 = "testData_87";
 	private String something2 = "testData_757";
 
+	public Map<UUID, CachedExempleData> getCache() {
+		return new HashMap<>();
+	}
 
 	@Nonnull
 	@Override
@@ -214,5 +218,65 @@ public class CachedExempleData implements ConfigurationSerializable {
 		map.put("Something2", something2);
 		return map;
 	}
+
+	public void setSomething(final String something) {
+		this.something = something;
+	}
+
+	public void setSomething1(final String something1) {
+		this.something1 = something1;
+	}
+
+	public void setSomething2(final String something2) {
+		this.something2 = something2;
+	}
+
+	public static CachedExempleData deserialize(final Map<String, Object> map) {
+		CachedExempleData cachedExempleData = new CachedExempleData();
+		cachedExempleData.setSomething((String) map.get("Something"));
+		cachedExempleData.setSomething1((String) map.get("Something1"));
+		cachedExempleData.setSomething2((String) map.get("Something2"));
+		
+		return cachedExempleData;
+	}
 }
+```
+
+## module import.
+You add this to your pom file and have to shade this library inside your plugin. 
+```xml
+    <repositories>
+	<repository>
+	  <id>jitpack.io</id>
+          <url>https://jitpack.io</url>
+	</repository>
+    </repositories>
+	
+	
+    <dependencies>
+       <dependency>
+            <groupId>com.github.broken1arrow.Utility-Library</groupId>
+            <artifactId>Database</artifactId>
+            <version>typeRightVersion</version>
+            <scope>compile</scope>
+       </dependency>
+       <dependency>
+            <groupId>com.github.broken1arrow.Utility-Library</groupId>
+            <artifactId>Serialize-Utility</artifactId>
+            <version>typeRightVersion</version>
+            <scope>compile</scope>
+       </dependency>
+    </dependencies>
+```
+If you planned to use the UtilityLibrary plugin or several modules.
+
+```xml
+    <dependencies>
+      <dependency>
+            <groupId>com.github.broken1arrow.Utility-Library</groupId>
+            <artifactId>Utility-Library</artifactId>
+            <version>typeRightVersion</version>
+            <scope>provided</scope>
+        </dependency> 
+    </dependencies>
 ```
