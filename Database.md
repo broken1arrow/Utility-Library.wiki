@@ -242,7 +242,7 @@ public class CachedExempleData implements ConfigurationSerializable {
 }
 ```
 
-## module import.
+## Module import.
 You add this to your pom file and have to shade this library inside your plugin. 
 ```xml
     <repositories>
