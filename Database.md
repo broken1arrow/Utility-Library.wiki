@@ -8,6 +8,7 @@ public class DatabaseManger {
 
 	public DatabaseManger() {
 		setDataBase();
+		setSQlCommands();
 	}
 
 	public void setDataBase() {
@@ -26,7 +27,22 @@ public class DatabaseManger {
 			//getLogger().log(Level.WARNING, "This Database type " + this.databaseSettings.getDatabaseType() + " you has chose do not exist.");
 		}
 	}
-
+	public void setSQlCommands() {
+		if (database != null) {
+			String tableName = "Example_table";
+			boolean instanceOfSQLite = database instanceof SQLite;
+			if (!instanceOfSQLite)
+				tableName = this.databaseSettings.getPrefixForDB() + "_" + tableName;
+			database.addTable(getRows(tableName, instanceOfSQLite));
+		}
+	}
+	public TableWrapper getRows(String tableName, boolean instanceOfSQLite) {
+		return TableWrapper.of(tableName, new TableRow(new Builder("Location", "VARCHAR(64)")), instanceOfSQLite)
+				.add("Something", "VARCHAR(64)")
+				.add("Something1", "VARCHAR(120)")
+				.add("Something2", "VARCHAR(120)");
+	}
+	
 	public void cacheAllData() {
 		List<LoadDataWrapper<CachedExempleData>> loadDataList = database.loadAll(this.getTableName(), CachedExempleData.class);
 		if (loadDataList != null)
@@ -55,25 +71,7 @@ public class DatabaseManger {
 		this.database = database;
 		return this.database;
 	}
-
-	public void setSQlCommands() {
-		if (database != null) {
-			String tableName = "Example_table";
-			boolean instanceOfSQLite = database instanceof SQLite;
-			if (!instanceOfSQLite)
-				tableName = this.databaseSettings.getPrefixForDB() + "_" + tableName;
-			database.addTable(getRows(tableName, instanceOfSQLite));
-		}
-	}
-
-	public TableWrapper getRows(String tableName, boolean instanceOfSQLite) {
-		return TableWrapper.of(tableName, new TableRow(new Builder("Location", "VARCHAR(64)")), instanceOfSQLite)
-				.add("Something", "VARCHAR(64)")
-				.add("Something1", "VARCHAR(120)")
-				.add("Something2", "VARCHAR(120)");
-	}
-
-
+	
 	public void removeContainerfromDb(String value) {
 		this.database.remove(this.getTableName(), "Location", value);
 	}
