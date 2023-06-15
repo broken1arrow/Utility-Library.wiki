@@ -1,10 +1,9 @@
 ## Set up database 
 All methods you need to get or set data to database
 ```java
-
 public class DatabaseManger {
 	private Database database;
-	private DatabaseSettings databaseSettings;
+	private DatabaseSettings databaseSettings = DatabaseSettings.getInstance();
 	private MysqlPreferences mysqlPreferences;
 
 	public DatabaseManger() {
@@ -62,7 +61,7 @@ public class DatabaseManger {
 			String tableName = "Example_table";
 			boolean instanceOfSQLite = database instanceof SQLite;
 			if (!instanceOfSQLite)
-				tableName = this.databaseSettings.getPrefixForDB() + "_" + "ContainerData";
+				tableName = this.databaseSettings.getPrefixForDB() + "_" + tableName;
 			database.addTable(getRows(tableName, instanceOfSQLite));
 		}
 	}
