@@ -1,5 +1,5 @@
 ## Set up database 
-
+All methods you need to get or set data to database
 ```java
 
 public class DatabaseManger {
@@ -14,26 +14,42 @@ public class DatabaseManger {
 	public void setDataBase() {
 		if (this.databaseSettings.getDatabaseType().equalsIgnoreCase("SQLITE")) {
 			final String pathForSqLittle = this.databaseSettings.getPathForSqLittle();
-			database = new org.broken.arrow.database.library.SQLite(PluginUtility.getInstance().getDataFolder() + "/" + (pathForSqLittle.equals("Default") ? "database.db" : pathForSqLittle));
-		
+			database = new SQLite(PluginUtility.getInstance().getDataFolder() + "/" + (pathForSqLittle.equals("Default") ? "database.db" : pathForSqLittle));
+
 		} else if (this.databaseSettings.getDatabaseType().equalsIgnoreCase("MYSQL")) {
 			this.mysqlPreferences = new MysqlPreferences.Builder(this.databaseSettings.getDatabaseName(), this.databaseSettings.getHostAdress(),
 					this.databaseSettings.getPort(), this.databaseSettings.getDatabaseUser(),
 					this.databaseSettings.getDatabasePassword()).build();
-			
+
 			database = new MySQL(this.mysqlPreferences);
-		} else
+		} else {
 			// Log if could not find the database.
 			//getLogger().log(Level.WARNING, "This Database type " + this.databaseSettings.getDatabaseType() + " you has chose do not exist.");
+		}
 	}
 
 	public void cacheAllData() {
-		List<LoadDataWrapper<CachedExempleData>> loadDataList = database.loadAll(this.getTableName() , CachedExempleData.class);
+		List<LoadDataWrapper<CachedExempleData>> loadDataList = database.loadAll(this.getTableName(), CachedExempleData.class);
 		if (loadDataList != null)
 			for (LoadDataWrapper<CachedExempleData> loadData : loadDataList) {
 				loadData.getDeSerializedData();
 
 			}
+	}
+
+	private void saveAllData() {
+		final CachedExempleData inventoryHolders = new CachedExempleData();
+		List<DataWrapper> temp = new ArrayList<>();
+		for (final Entry<String, Object> entry : inventoryHolders.serialize().entrySet()) {
+			if (entry.getValue() != null) {
+				temp.add(new DataWrapper(inventoryHolders, "Location", entry.getKey()));
+			}
+		}
+		String tableName = "Example_table";
+		boolean instanceOfSQLite = this.database.issQlittle();
+		if (!instanceOfSQLite)
+			tableName = DatabaseSettings.getInstance().getPrefixForDB() + "_" + tableName;
+		this.database.saveAll(tableName, temp);
 	}
 
 	public Database setDataBaseType(Database database) {
@@ -43,15 +59,15 @@ public class DatabaseManger {
 
 	public void setSQlCommands() {
 		if (database != null) {
-			String tableName = "ContainerData";
-			boolean instanceOfSQLite = database instanceof org.broken.arrow.database.library.SQLite;
+			String tableName = "Example_table";
+			boolean instanceOfSQLite = database instanceof SQLite;
 			if (!instanceOfSQLite)
 				tableName = this.databaseSettings.getPrefixForDB() + "_" + "ContainerData";
-			database.addTable(getContainerRows(tableName, instanceOfSQLite));
+			database.addTable(getRows(tableName, instanceOfSQLite));
 		}
 	}
 
-	public TableWrapper getContainerRows(String tableName, boolean instanceOfSQLite) {
+	public TableWrapper getRows(String tableName, boolean instanceOfSQLite) {
 		return TableWrapper.of(tableName, new TableRow(new Builder("Location", "VARCHAR(64)")), instanceOfSQLite)
 				.add("Something", "VARCHAR(64)")
 				.add("Something1", "VARCHAR(120)")
@@ -59,18 +75,17 @@ public class DatabaseManger {
 	}
 
 
-
 	public void removeContainerfromDb(String value) {
 		this.database.remove(this.getTableName(), "Location", value);
 	}
 
-	public void addContainerfromDb(String value) {
+	public void addFromDb(String value) {
 		LoadDataWrapper<CachedExempleData> data = database.load(this.getTableName(), CachedExempleData.class, value);
 		if (data == null) return;
 	}
 
 	public String getTableName() {
-		String containerTableName = "exampletable";
+		String containerTableName = "Example_table";
 		boolean instanceOfSQLite = this.database.issQlittle();
 		if (!instanceOfSQLite)
 			containerTableName = DatabaseSettings.getInstance().getPrefixForDB() + "_" + containerTableName;
