@@ -24,7 +24,7 @@ Example setup for the main class.
 	        public void registerCommands() {
 		commandRegister.registerMainCommand(this.getName(), "plugin");
 
-		commandRegister.registerSubCommand(new CommandBuilder(new Builder(CommanClass)
+		commandRegister.registerSubCommand(new CommandBuilder(new Builder(new MainCommand())
 				.setPermission(this.getName() + ".command")
 				.setPermissionMessage("you need " + this.getName() + ".command")));
 	        }
@@ -35,6 +35,28 @@ Example setup for the main class.
 
 	}
 ```
+## set up the command
+```java
+public class MainCommand extends CommandHolder {
+
+	public MainCommand() {
+		super("test");
+	}
+
+	@Override
+	public void onCommand(@Nonnull final CommandSender commandSender, @Nonnull final String s, @Nonnull final String[] strings) {
+
+	}
+
+	@Nullable
+	@Override
+	public List<String> onTabComplete(@Nonnull final CommandSender sender, @Nonnull final String commandLabel, @Nonnull final String[] cmdArg) {
+		return null;
+	}
+}
+
+```
+
 ## module import.
 You add this to your pom file and have to shade this library inside your plugin. 
 ```xml
