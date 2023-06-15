@@ -35,7 +35,7 @@ Example setup for the main class.
 
 	}
 ```
-## The subcommand class.
+### The subcommand class.
 ```java
 public class MainCommand extends CommandHolder {
 
